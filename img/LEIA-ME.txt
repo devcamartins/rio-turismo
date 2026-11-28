@@ -1,0 +1,8 @@
+Coloque aqui as fotos do site com exatamente estes nomes:
+
+hero-cristo.jpg  - Cristo Redentor com a cidade ao fundo (horizontal, min. 1920px de largura)
+buzios.jpg       - Praias de Buzios
+arraial.jpg      - Aguas cristalinas de Arraial do Cabo
+cabofrio.jpg     - Praia do Forte, Cabo Frio
+
+Enquanto as fotos nao forem adicionadas, o site mostra fundos ilustrados.

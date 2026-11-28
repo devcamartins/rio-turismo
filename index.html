@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RIO TURISMO | Transfer Galeão para Búzios, Arraial do Cabo e Cabo Frio</title>
+  <meta name="description" content="Transfer seguro e confortável do Aeroporto do Galeão (GIG) para Búzios, Arraial do Cabo e Cabo Frio. Simule o valor e solicite sua reserva online.">
+  <meta name="theme-color" content="#0B3D91">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#inicio" class="logo" aria-label="RIO TURISMO, início">
+      <span class="logo__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#FFC400"/><path d="M6 27c5-3 9-3 14 0s9 3 14 0" stroke="#0B3D91" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 22 20 9l6 13" stroke="#0B3D91" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="logo__text">RIO <b>TURISMO</b></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#inicio">Início</a>
+      <a href="#destinos">Destinos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#contato">Contato</a>
+      <a href="#reservar" class="btn btn--yellow btn--sm">Reservar transfer</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="hero__bg" role="img" aria-label="Cristo Redentor com a paisagem do Rio de Janeiro ao fundo"></div>
+  <div class="container hero__content">
+    <span class="eyebrow eyebrow--light">Transfer Galeão (GIG) → Região dos Lagos</span>
+    <h1 class="hero__title">Seu destino é o paraíso. <span>A gente leva você até lá!</span></h1>
+    <p class="hero__subtitle">Transfer seguro, confortável e sem complicação do Aeroporto do Galeão para os destinos mais incríveis da Região dos Lagos.</p>
+    <div class="hero__actions">
+      <a href="#reservar" class="btn btn--yellow btn--lg">Reservar meu transfer</a>
+      <a href="#destinos" class="btn btn--ghost btn--lg">Conhecer destinos</a>
+    </div>
+    <ul class="trust">
+      <li><span class="trust__icon"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9a8 8 0 0 1 16 0"/></svg></span>Atendimento personalizado</li>
+      <li><span class="trust__icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>Conforto e segurança</li>
+      <li><span class="trust__icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Traslados para toda a Região dos Lagos</li>
+    </ul>
+  </div>
+  <div class="container hero__prices">
+    <a href="#reservar" class="price-strip">
+      <span class="price-strip__label">Transfer a partir de</span>
+      <span class="price-strip__value"><small>R$</small>140<small>,00</small></span>
+      <span class="price-strip__per">por pessoa</span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= SIMULADOR ================= -->
+<section class="section simulator" id="reservar">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Simulador de transfer</span>
+      <h2>Simule seu transfer em segundos</h2>
+      <p>Escolha o destino e a quantidade de passageiros. O valor aparece na hora.</p>
+    </div>
+
+    <div class="sim reveal">
+      <ol class="steps" aria-label="Etapas da reserva">
+        <li class="steps__item is-active" data-step-ind="1"><span>1</span>Simulação</li>
+        <li class="steps__item" data-step-ind="2"><span>2</span>Seus dados</li>
+        <li class="steps__item" data-step-ind="3"><span>3</span>Solicitação</li>
+      </ol>
+
+      <!-- ETAPA 1: SIMULAÇÃO -->
+      <form class="sim__step is-active" id="simForm" data-step="1" novalidate>
+        <div class="sim__grid">
+          <div class="sim__fields">
+            <div class="field field--full">
+              <label for="origem">Origem</label>
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24"><path d="M2 16h20M6 16l3-9 3 4 5-2 3 7"/></svg>
+                <select id="origem" name="origem" required></select>
+              </div>
+            </div>
+
+            <fieldset class="field field--full">
+              <legend>Destino</legend>
+              <div class="dest-pills" id="destPills"></div>
+              <span class="field__error" data-error-for="destino">Escolha um destino.</span>
+            </fieldset>
+
+            <div class="field">
+              <label for="data">Data da viagem</label>
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                <input type="date" id="data" name="data" required>
+              </div>
+              <span class="field__error" data-error-for="data">Informe uma data a partir de hoje.</span>
+            </div>
+
+            <div class="field">
+              <label for="horario">Horário</label>
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <input type="time" id="horario" name="horario" required>
+              </div>
+              <span class="field__error" data-error-for="horario">Informe o horário.</span>
+            </div>
+
+            <div class="field field--full">
+              <label for="passageiros">Número de passageiros</label>
+              <div class="stepper">
+                <button type="button" class="stepper__btn" data-pax="-1" aria-label="Diminuir passageiros">−</button>
+                <input type="number" id="passageiros" name="passageiros" min="1" value="1" inputmode="numeric" required>
+                <button type="button" class="stepper__btn" data-pax="1" aria-label="Aumentar passageiros">+</button>
+                <span class="stepper__hint">passageiro(s)</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary" aria-live="polite">
+            <h3 class="summary__title">Resumo da viagem</h3>
+            <dl class="summary__list">
+              <div><dt>Origem</dt><dd data-sum="origem">—</dd></div>
+              <div><dt>Destino</dt><dd data-sum="destino">—</dd></div>
+              <div><dt>Data</dt><dd data-sum="data">—</dd></div>
+              <div><dt>Horário</dt><dd data-sum="horario">—</dd></div>
+              <div><dt>Passageiros</dt><dd data-sum="passageiros">1</dd></div>
+              <div><dt>Preço por pessoa</dt><dd data-sum="preco">—</dd></div>
+            </dl>
+            <div class="summary__total">
+              <span>Valor total estimado</span>
+              <strong data-sum="total">R$ 0,00</strong>
+              <small data-sum="formula">Escolha um destino para calcular</small>
+            </div>
+            <button type="submit" class="btn btn--yellow btn--lg btn--block">Continuar para reserva</button>
+          </aside>
+        </div>
+      </form>
+
+      <!-- ETAPA 2: CHECKOUT -->
+      <form class="sim__step" id="checkoutForm" data-step="2" novalidate>
+        <div class="sim__grid">
+          <div class="sim__fields">
+            <h3 class="checkout__title">Seus dados para a reserva</h3>
+            <div class="field field--full">
+              <label for="nome">Nome completo *</label>
+              <input type="text" id="nome" name="nome" autocomplete="name" required placeholder="Seu nome e sobrenome">
+              <span class="field__error" data-error-for="nome">Informe seu nome completo.</span>
+            </div>
+            <div class="field">
+              <label for="whatsapp">WhatsApp *</label>
+              <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" required placeholder="(21) 99999-9999" maxlength="16">
+              <span class="field__error" data-error-for="whatsapp">Informe um WhatsApp válido com DDD.</span>
+            </div>
+            <div class="field">
+              <label for="email">E-mail <em>(opcional)</em></label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@email.com">
+              <span class="field__error" data-error-for="email">E-mail inválido.</span>
+            </div>
+            <div class="field field--full">
+              <label for="obs">Observações <em>(opcional)</em></label>
+              <textarea id="obs" name="obs" rows="3" placeholder="Número do voo, bagagens extras, cadeirinha infantil, endereço do hotel..."></textarea>
+            </div>
+            <button type="button" class="link-back" id="backToSim">← Voltar e alterar a viagem</button>
+          </div>
+
+          <aside class="summary">
+            <h3 class="summary__title">Sua viagem</h3>
+            <dl class="summary__list">
+              <div><dt>Origem</dt><dd data-sum="origem">—</dd></div>
+              <div><dt>Destino</dt><dd data-sum="destino">—</dd></div>
+              <div><dt>Data</dt><dd data-sum="data">—</dd></div>
+              <div><dt>Horário</dt><dd data-sum="horario">—</dd></div>
+              <div><dt>Passageiros</dt><dd data-sum="passageiros">—</dd></div>
+              <div><dt>Preço por pessoa</dt><dd data-sum="preco">—</dd></div>
+            </dl>
+            <div class="summary__total">
+              <span>Valor total estimado</span>
+              <strong data-sum="total">R$ 0,00</strong>
+              <small>Pagamento combinado após a confirmação</small>
+            </div>
+            <button type="submit" class="btn btn--yellow btn--lg btn--block">Solicitar minha reserva</button>
+            <p class="summary__note">Sua solicitação é enviada pelo WhatsApp. A reserva só fica confirmada após o retorno da nossa equipe.</p>
+          </aside>
+        </div>
+      </form>
+
+      <!-- ETAPA 3: SOLICITAÇÃO PREPARADA -->
+      <div class="sim__step sim__done" data-step="3">
+        <div class="done__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div>
+        <h3>Solicitação preparada!</h3>
+        <p>Abrimos o WhatsApp com todos os dados da sua viagem. <strong>Envie a mensagem</strong> para que nossa equipe confira a disponibilidade e confirme sua reserva.</p>
+        <p class="done__muted">Sua reserva ainda não está confirmada e nenhum pagamento foi realizado.</p>
+        <div class="done__actions">
+          <a href="#" class="btn btn--whats btn--lg" id="reopenWhats" target="_blank" rel="noopener">Abrir WhatsApp novamente</a>
+          <button type="button" class="btn btn--outline btn--lg" id="newSim">Fazer nova simulação</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESTINOS ================= -->
+<section class="section destinations" id="destinos">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Destinos</span>
+      <h2>Descubra os destinos que esperam por você</h2>
+      <p>Do Galeão direto para o seu hotel ou pousada, com preço fechado por pessoa.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card__media card__media--buzios" role="img" aria-label="Praias de Búzios com mar azul e paisagem tropical">
+          <span class="tag"><small>R$</small>140<small>,00</small><em>por pessoa</em></span>
+        </div>
+        <div class="card__body">
+          <h3>Búzios</h3>
+          <p>Encante-se com as praias, a beleza natural e o charme de um dos destinos mais desejados do litoral brasileiro.</p>
+          <button class="btn btn--blue btn--block" data-book="buzios">Reservar transfer</button>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__media card__media--arraial" role="img" aria-label="Águas cristalinas azul-turquesa de Arraial do Cabo">
+          <span class="tag"><small>R$</small>160<small>,00</small><em>por pessoa</em></span>
+        </div>
+        <div class="card__body">
+          <h3>Arraial do Cabo</h3>
+          <p>Conheça o Caribe brasileiro e suas águas cristalinas. Uma experiência inesquecível espera por você.</p>
+          <button class="btn btn--blue btn--block" data-book="arraial">Reservar transfer</button>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__media card__media--cabofrio" role="img" aria-label="Praia do Forte em Cabo Frio, mar azul e areia branca">
+          <span class="tag"><small>R$</small>160<small>,00</small><em>por pessoa</em></span>
+        </div>
+        <div class="card__body">
+          <h3>Cabo Frio</h3>
+          <p>Descubra as praias incríveis de Cabo Frio e aproveite o melhor da Região dos Lagos.</p>
+          <button class="btn btn--blue btn--block" data-book="cabofrio">Reservar transfer</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VANTAGENS ================= -->
+<section class="section benefits">
+  <div class="container">
+    <div class="section__head section__head--light reveal">
+      <span class="eyebrow eyebrow--light">Por que a Rio Turismo</span>
+      <h2>Viaje com tranquilidade. Deixe o transporte com a gente.</h2>
+    </div>
+    <div class="benefits__grid">
+      <div class="benefit reveal">
+        <span class="benefit__icon"><svg viewBox="0 0 24 24"><path d="M3 17h18M5 17l1.5-6h11l1.5 6M7.5 11 9 6h6l1.5 5"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg></span>
+        <h3>Conforto durante todo o trajeto</h3>
+        <p>Veículos climatizados e espaço para a sua bagagem, do desembarque até a porta do hotel.</p>
+      </div>
+      <div class="benefit reveal">
+        <span class="benefit__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span>
+        <h3>Pontualidade no atendimento</h3>
+        <p>Acompanhamos o horário do seu voo para estar esperando por você na chegada.</p>
+      </div>
+      <div class="benefit reveal">
+        <span class="benefit__icon"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span>
+        <h3>Atendimento personalizado</h3>
+        <p>Fale com gente de verdade pelo WhatsApp, antes, durante e depois da viagem.</p>
+      </div>
+      <div class="benefit reveal">
+        <span class="benefit__icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="m9 12 2 2 4-4M10 18h4"/></svg></span>
+        <h3>Facilidade na hora de reservar</h3>
+        <p>Simule o valor online e solicite sua reserva em poucos cliques, direto do celular.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section class="section how" id="como-funciona">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Reservar seu transfer é simples</h2>
+    </div>
+    <ol class="how__list">
+      <li class="how__item reveal">
+        <span class="how__num">1</span>
+        <h3>Escolha seu destino</h3>
+        <p>Informe a origem, destino, data, horário e quantidade de passageiros.</p>
+      </li>
+      <li class="how__item reveal">
+        <span class="how__num">2</span>
+        <h3>Simule seu valor</h3>
+        <p>Veja automaticamente o preço individual e o valor total da sua viagem.</p>
+      </li>
+      <li class="how__item reveal">
+        <span class="how__num">3</span>
+        <h3>Solicite sua reserva</h3>
+        <p>Informe seus dados e envie sua solicitação de atendimento.</p>
+      </li>
+    </ol>
+    <div class="how__cta reveal">
+      <a href="#reservar" class="btn btn--yellow btn--lg">Simular meu transfer agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="cta-band">
+  <div class="container cta-band__inner reveal">
+    <div>
+      <h2>Chegou no Galeão? Sua viagem para a praia já começou.</h2>
+      <p>Tire suas dúvidas com a nossa equipe pelo WhatsApp.</p>
+    </div>
+    <a href="#" class="btn btn--whats btn--lg" data-whats-generic target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="footer" id="contato">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="#inicio" class="logo">
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#FFC400"/><path d="M6 27c5-3 9-3 14 0s9 3 14 0" stroke="#0B3D91" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 22 20 9l6 13" stroke="#0B3D91" stroke-width="3" fill="none" stroke-linejoin="round"/></svg></span>
+        <span class="logo__text">RIO <b>TURISMO</b></span>
+      </a>
+      <p class="footer__slogan">Seu destino começa com uma boa viagem.</p>
+      <div class="social">
+        <a href="#" data-social="instagram" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" data-social="facebook" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z"/></svg></a>
+        <a href="#" data-whats-generic aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12Z"/></svg></a>
+      </div>
+    </div>
+    <nav class="footer__col" aria-label="Rodapé">
+      <h4>Navegação</h4>
+      <a href="#inicio">Início</a>
+      <a href="#destinos">Destinos</a>
+      <a href="#reservar">Reservar transfer</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="footer__col">
+      <h4>Transfers</h4>
+      <a href="#destinos">Galeão → Búzios</a>
+      <a href="#destinos">Galeão → Arraial do Cabo</a>
+      <a href="#destinos">Galeão → Cabo Frio</a>
+    </div>
+    <div class="footer__col">
+      <h4>Contato</h4>
+      <a href="#" data-whats-generic data-whats-label target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#" data-email-link>contato@rioturismo.com.br</a>
+      <span data-cidade>Rio de Janeiro, RJ</span>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© <span id="year"></span> RIO TURISMO. Todos os direitos reservados.</span>
+    <span>Valores por pessoa, sujeitos à confirmação de disponibilidade.</span>
+  </div>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a href="#" class="whats-float" data-whats-generic target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
+  <svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4Z"/></svg>
+  <span class="whats-float__label">Fale conosco</span>
+</a>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
