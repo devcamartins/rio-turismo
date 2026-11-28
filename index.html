@@ -94,22 +94,13 @@
               <span class="field__error" data-error-for="destino">Escolha um destino.</span>
             </fieldset>
 
-            <div class="field">
+            <div class="field field--full">
               <label for="data">Data da viagem</label>
               <div class="input-icon">
                 <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
                 <input type="date" id="data" name="data" required>
               </div>
               <span class="field__error" data-error-for="data">Informe uma data a partir de hoje.</span>
-            </div>
-
-            <div class="field">
-              <label for="horario">Horário</label>
-              <div class="input-icon">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <input type="time" id="horario" name="horario" required>
-              </div>
-              <span class="field__error" data-error-for="horario">Informe o horário.</span>
             </div>
 
             <div class="field field--full">
@@ -129,7 +120,6 @@
               <div><dt>Origem</dt><dd data-sum="origem">—</dd></div>
               <div><dt>Destino</dt><dd data-sum="destino">—</dd></div>
               <div><dt>Data</dt><dd data-sum="data">—</dd></div>
-              <div><dt>Horário</dt><dd data-sum="horario">—</dd></div>
               <div><dt>Passageiros</dt><dd data-sum="passageiros">1</dd></div>
               <div><dt>Preço por pessoa</dt><dd data-sum="preco">—</dd></div>
             </dl>
@@ -165,7 +155,7 @@
             </div>
             <div class="field field--full">
               <label for="obs">Observações <em>(opcional)</em></label>
-              <textarea id="obs" name="obs" rows="3" placeholder="Número do voo, bagagens extras, cadeirinha infantil, endereço do hotel..."></textarea>
+              <textarea id="obs" name="obs" rows="3" placeholder="Horário do voo, número do voo, bagagens extras, cadeirinha infantil, endereço do hotel..."></textarea>
             </div>
             <button type="button" class="link-back" id="backToSim">← Voltar e alterar a viagem</button>
           </div>
@@ -176,7 +166,6 @@
               <div><dt>Origem</dt><dd data-sum="origem">—</dd></div>
               <div><dt>Destino</dt><dd data-sum="destino">—</dd></div>
               <div><dt>Data</dt><dd data-sum="data">—</dd></div>
-              <div><dt>Horário</dt><dd data-sum="horario">—</dd></div>
               <div><dt>Passageiros</dt><dd data-sum="passageiros">—</dd></div>
               <div><dt>Preço por pessoa</dt><dd data-sum="preco">—</dd></div>
             </dl>
@@ -295,7 +284,7 @@
       <li class="how__item reveal">
         <span class="how__num">1</span>
         <h3>Escolha seu destino</h3>
-        <p>Informe a origem, destino, data, horário e quantidade de passageiros.</p>
+        <p>Informe a origem, destino, data e quantidade de passageiros.</p>
       </li>
       <li class="how__item reveal">
         <span class="how__num">2</span>

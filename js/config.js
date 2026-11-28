@@ -1,6 +1,6 @@
 /* ============================================================
    RIO TURISMO — Configurações editáveis
-   Altere aqui número de WhatsApp, preços e destinos.
+   Altere aqui número de WhatsApp, preços e locais.
    ============================================================ */
 window.RIO_CONFIG = {
   // Número no formato internacional, só dígitos: 55 + DDD + número
@@ -14,14 +14,17 @@ window.RIO_CONFIG = {
     cidade: "Rio de Janeiro, RJ"
   },
 
-  origens: [
-    { id: "gig", nome: "Aeroporto Internacional do Galeão (GIG)" }
-  ],
-
-  destinos: [
-    { id: "buzios",  nome: "Búzios",          preco: 140 },
-    { id: "arraial", nome: "Arraial do Cabo", preco: 160 },
-    { id: "cabofrio", nome: "Cabo Frio",      preco: 160 }
+  /*
+   * Locais disponíveis como ORIGEM e como DESTINO.
+   * hub: true = aeroporto. Toda viagem tem o aeroporto em uma das pontas
+   * (ida: aeroporto → cidade, volta: cidade → aeroporto).
+   * O preço por pessoa é o da cidade, nos dois sentidos.
+   */
+  locais: [
+    { id: "gig",      nome: "Aeroporto Internacional do Galeão (GIG)", curto: "Aeroporto do Galeão", hub: true },
+    { id: "buzios",   nome: "Búzios",          curto: "Búzios",          preco: 140 },
+    { id: "arraial",  nome: "Arraial do Cabo", curto: "Arraial do Cabo", preco: 160 },
+    { id: "cabofrio", nome: "Cabo Frio",       curto: "Cabo Frio",       preco: 160 }
   ],
 
   maxPassageiros: 15

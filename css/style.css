@@ -268,7 +268,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--danger); }
 .field.has-error .dest-pill { border-color: rgba(217,58,58,.5); }
 
-.dest-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.dest-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.dest-pill.is-disabled { opacity: .38; cursor: not-allowed; transform: none; border-color: var(--line); }
+.dest-pill__price--hub { background: var(--blue-100); color: var(--blue-700); font-size: 1.05rem; padding: 8px 10px; }
+.dest-pill.is-checked .dest-pill__price--hub { background: var(--yellow); color: var(--blue-900); }
 .dest-pill {
   position: relative;
   display: flex; flex-direction: column; align-items: flex-start; gap: 6px;

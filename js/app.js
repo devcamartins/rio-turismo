@@ -11,22 +11,35 @@
   const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   const fmtBRL = (v) => brl.format(v);
 
+  const HUB = CFG.locais.find((l) => l.hub);
+
   /* ---------- Estado da viagem ---------- */
   const state = {
-    origem: CFG.origens[0].id,
+    origem: HUB.id,
     destino: null,
     data: "",
-    horario: "",
     passageiros: 1
   };
 
-  const getDestino = (id) => CFG.destinos.find((d) => d.id === id);
-  const getOrigem = (id) => CFG.origens.find((o) => o.id === id);
+  const getLocal = (id) => CFG.locais.find((l) => l.id === id);
+
+  /** Uma rota é válida quando as pontas são diferentes e uma delas é o aeroporto. */
+  function rotaValida(a, b) {
+    const la = getLocal(a), lb = getLocal(b);
+    return !!la && !!lb && la.id !== lb.id && (la.hub || lb.hub);
+  }
+
+  /** Preço por pessoa da rota: o preço da cidade (ida ou volta). */
+  function precoRota() {
+    if (!rotaValida(state.origem, state.destino)) return null;
+    const cidade = getLocal(state.origem).hub ? getLocal(state.destino) : getLocal(state.origem);
+    return cidade.preco;
+  }
 
   /** Valor total = preço por pessoa × número de passageiros */
   function calcularTotal() {
-    const d = getDestino(state.destino);
-    return d ? d.preco * state.passageiros : 0;
+    const p = precoRota();
+    return p ? p * state.passageiros : 0;
   }
 
   function formatarData(iso) {
@@ -47,16 +60,14 @@
   }
 
   function montarMensagemReserva(cliente) {
-    const d = getDestino(state.destino);
     const linhas = [
       "*Solicitação de reserva | RIO TURISMO*",
       "",
-      `*Origem:* ${getOrigem(state.origem).nome}`,
-      `*Destino:* ${d.nome}`,
+      `*Origem:* ${getLocal(state.origem).nome}`,
+      `*Destino:* ${getLocal(state.destino).nome}`,
       `*Data:* ${formatarData(state.data)}`,
-      `*Horário:* ${state.horario}`,
       `*Passageiros:* ${state.passageiros}`,
-      `*Preço por pessoa:* ${fmtBRL(d.preco)}`,
+      `*Preço por pessoa:* ${fmtBRL(precoRota())}`,
       `*Valor total estimado:* ${fmtBRL(calcularTotal())}`,
       "",
       `*Nome:* ${cliente.nome}`,
@@ -71,42 +82,69 @@
   /* ---------- Montagem inicial ---------- */
   function montarOrigens() {
     const sel = $("#origem");
-    sel.innerHTML = CFG.origens.map((o) => `<option value="${o.id}">${o.nome}</option>`).join("");
+    sel.innerHTML = CFG.locais.map((l) => `<option value="${l.id}">${l.nome}</option>`).join("");
     sel.value = state.origem;
   }
 
   function montarDestinos() {
-    const box = $("#destPills");
-    box.innerHTML = CFG.destinos.map((d) => {
-      const [int, dec] = d.preco.toFixed(2).split(".");
+    $("#destPills").innerHTML = CFG.locais.map((l) => {
+      let selo;
+      if (l.hub) {
+        selo = `<span class="dest-pill__price dest-pill__price--hub">✈ GIG</span><span class="dest-pill__per">retorno ao aeroporto</span>`;
+      } else {
+        const [int, dec] = l.preco.toFixed(2).split(".");
+        selo = `<span class="dest-pill__price"><small>R$ </small>${int}<small>,${dec}</small></span><span class="dest-pill__per">por pessoa</span>`;
+      }
       return `
-        <label class="dest-pill" data-dest="${d.id}">
-          <input type="radio" name="destino" value="${d.id}">
-          <span class="dest-pill__name">${d.nome}</span>
-          <span class="dest-pill__price"><small>R$ </small>${int}<small>,${dec}</small></span>
-          <span class="dest-pill__per">por pessoa</span>
+        <label class="dest-pill" data-dest="${l.id}">
+          <input type="radio" name="destino" value="${l.id}">
+          <span class="dest-pill__name">${l.curto}</span>
+          ${selo}
         </label>`;
     }).join("");
   }
 
-  /* ---------- Atualização do resumo ---------- */
+  /* ---------- Sincronização da interface ---------- */
+  function sincronizarRota() {
+    $("#origem").value = state.origem;
+    $$("#destPills input").forEach((inp) => {
+      const ok = rotaValida(state.origem, inp.value);
+      inp.disabled = !ok;
+      inp.checked = inp.value === state.destino;
+      const pill = inp.closest(".dest-pill");
+      pill.classList.toggle("is-disabled", !ok);
+      pill.classList.toggle("is-checked", inp.value === state.destino);
+    });
+  }
+
+  function definirOrigem(id) {
+    state.origem = id;
+    if (state.destino && !rotaValida(state.origem, state.destino)) state.destino = null;
+    // Saindo de uma cidade, o único destino possível é o aeroporto.
+    if (!getLocal(id).hub) state.destino = HUB.id;
+    if (state.destino) setErro("destino", false);
+    sincronizarRota();
+    atualizarResumo();
+  }
+
   function atualizarResumo() {
-    const d = getDestino(state.destino);
-    const total = calcularTotal();
+    const o = getLocal(state.origem);
+    const d = getLocal(state.destino);
+    const preco = precoRota();
     const valores = {
-      origem: getOrigem(state.origem).nome,
+      origem: o.nome,
       destino: d ? d.nome : "—",
       data: state.data ? formatarData(state.data) : "—",
-      horario: state.horario || "—",
       passageiros: String(state.passageiros),
-      preco: d ? fmtBRL(d.preco) : "—",
-      total: fmtBRL(total),
-      formula: d
-        ? `${fmtBRL(d.preco)} × ${state.passageiros} passageiro${state.passageiros > 1 ? "s" : ""}`
+      preco: preco ? fmtBRL(preco) : "—",
+      total: fmtBRL(calcularTotal()),
+      formula: preco
+        ? `${fmtBRL(preco)} × ${state.passageiros} passageiro${state.passageiros > 1 ? "s" : ""}`
         : "Escolha um destino para calcular"
     };
     $$("[data-sum]").forEach((el) => {
       const k = el.dataset.sum;
+      if (!(k in valores)) return;
       if (el.textContent !== valores[k]) {
         el.textContent = valores[k];
         if (k === "total") {
@@ -116,7 +154,6 @@
         }
       }
     });
-    $$(".dest-pill").forEach((p) => p.classList.toggle("is-checked", p.dataset.dest === state.destino));
     $$("[data-pax]").forEach((b) => {
       const delta = Number(b.dataset.pax);
       b.disabled = (delta < 0 && state.passageiros <= 1) || (delta > 0 && state.passageiros >= CFG.maxPassageiros);
@@ -132,9 +169,8 @@
 
   function validarSimulacao() {
     let ok = true;
-    ok = setErro("destino", !state.destino) && ok;
+    ok = setErro("destino", !rotaValida(state.origem, state.destino)) && ok;
     ok = setErro("data", !state.data || state.data < hojeISO()) && ok;
-    ok = setErro("horario", !state.horario) && ok;
     if (!ok) {
       const primeiro = $(".has-error", $("#simForm"));
       primeiro && primeiro.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -168,12 +204,13 @@
     const inputData = $("#data");
     inputData.min = hojeISO();
 
-    $("#origem").addEventListener("change", (e) => { state.origem = e.target.value; atualizarResumo(); });
+    $("#origem").addEventListener("change", (e) => definirOrigem(e.target.value));
 
     $("#destPills").addEventListener("change", (e) => {
       if (e.target.name === "destino") {
         state.destino = e.target.value;
         setErro("destino", false);
+        sincronizarRota();
         atualizarResumo();
       }
     });
@@ -181,12 +218,6 @@
     inputData.addEventListener("input", (e) => {
       state.data = e.target.value;
       if (state.data) setErro("data", state.data < hojeISO());
-      atualizarResumo();
-    });
-
-    $("#horario").addEventListener("input", (e) => {
-      state.horario = e.target.value;
-      if (state.horario) setErro("horario", false);
       atualizarResumo();
     });
 
@@ -234,8 +265,9 @@
 
       const reserva = {
         ...state,
-        destinoNome: getDestino(state.destino).nome,
-        precoPorPessoa: getDestino(state.destino).preco,
+        origemNome: getLocal(state.origem).nome,
+        destinoNome: getLocal(state.destino).nome,
+        precoPorPessoa: precoRota(),
         total: calcularTotal(),
         cliente,
         criadoEm: new Date().toISOString()
@@ -267,9 +299,10 @@
   function ligarCards() {
     $$("[data-book]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const id = btn.dataset.book;
-        const radio = $(`#destPills input[value="${id}"]`);
-        if (radio) { radio.checked = true; state.destino = id; setErro("destino", false); }
+        state.origem = HUB.id;
+        state.destino = btn.dataset.book;
+        setErro("destino", false);
+        sincronizarRota();
         atualizarResumo();
         irParaEtapa(1);
         setTimeout(() => $("#data").focus({ preventScroll: true }), 600);
@@ -279,7 +312,7 @@
 
   /* ---------- Links gerais (WhatsApp, redes, contato) ---------- */
   function ligarLinksGerais() {
-    const msg = "Olá, RIO TURISMO! Gostaria de informações sobre transfer do Galeão para a Região dos Lagos.";
+    const msg = "Olá, RIO TURISMO! Gostaria de informações sobre transfer entre o Galeão e a Região dos Lagos.";
     $$("[data-whats-generic]").forEach((a) => (a.href = linkWhats(msg)));
     const num = CFG.whatsapp.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
     $$("[data-whats-label]").forEach((a) => (a.textContent = `WhatsApp ${num}`));
@@ -326,5 +359,6 @@
   ligarCards();
   ligarLinksGerais();
   ligarUI();
+  sincronizarRota();
   atualizarResumo();
 })();
